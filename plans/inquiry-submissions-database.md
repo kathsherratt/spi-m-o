@@ -6,7 +6,7 @@ Written 2026-10-29.
 ## Goal
 
 Build a tidy, reusable record of evidence submitted to the UK Covid-19 Inquiry by participants in SAGE and its sub-groups, tabulated by author, group and module.
-Where feasible, extract the documents each person says they contributed to SAGE advice (Rule 9 question 4), to give a person-to-document network that links to the wider SPI-M evaluation work in this repo (see `notebook/pages/sources.qmd`, "Impact tracing").
+Where feasible, extract the documents each person says they contributed to SAGE advice (Rule 9 question 4), to give a person-to-document network that links to the wider SPI-M evaluation work in this repo (see `notebook/pages/outbreaks.qmd`).
 
 ## Scope
 

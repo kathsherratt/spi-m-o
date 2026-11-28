@@ -77,7 +77,7 @@ Text was supposed to use the PHIA yardstick language to express uncertainty (unl
     This could be repeated based on the entire timeseries (and reanalysed using alternative scoring metrics eg log transform, ensemble contribution etc)
 
 - Narrative
-  - The consensus statement texts are accessible in the government archives for Covid-19 and for 2009 H1N1 (see [Sources](sources.html)).
+  - The consensus statement texts are accessible in the government archives for Covid-19 and for 2009 H1N1 (see [UK outbreaks](outbreaks.html)).
   - Text mine for probabilistic claims - assess whether uncertainty language was used (at all) and how well calibrated (if so).
 
 ### What should happen?

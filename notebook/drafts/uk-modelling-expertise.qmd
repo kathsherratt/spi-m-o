@@ -1,6 +1,8 @@
 ---
 issue: 11
 ---
+Reference: [UK outbreaks](../pages/outbreaks.qmd)
+
 
 ## Analysis of UK infectious disease modelling network
 ### RCT  
@@ -40,7 +42,7 @@ _Crisis shapes the modeller (notes, Oct 2026)_
 - Two channels from one partnership: May (CSA 1995-2000) reshaped the rules for advice after BSE ([1997 guidelines](https://royalsociety.org/-/media/policy/publications/1998/10150.pdf)); Anderson carried models into advice
 - Data-driven test: successive waves of modelling cohorts, first-crisis experience against later modelling style and interests
 - Not confirmed: Anderson on SEAC; May's role in the Royal Society FMD inquiry (Follett 2002)
-- See also: [natural-history](natural-history.qmd) (book proposal, cohort survey), [potted history](../pages/history.qmd), [issue 12](https://github.com/kathsherratt/spi-m-o/issues/12) (career trajectories)
+- See also: [natural-history](natural-history.qmd) (book proposal, cohort survey), [UK outbreaks](../pages/outbreaks.qmd), [issue 12](https://github.com/kathsherratt/spi-m-o/issues/12) (career trajectories)
 
 #### Methods
 

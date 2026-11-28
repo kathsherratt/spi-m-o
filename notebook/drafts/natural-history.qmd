@@ -1,6 +1,8 @@
 ---
 issue: 23
 ---
+Reference: [UK outbreaks](../pages/outbreaks.qmd)
+
 
 # Commentary
 

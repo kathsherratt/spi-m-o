@@ -64,13 +64,13 @@ What the advice changed, and who answers for it.
 
 ## History
 
-- [A natural history of SPI-M](https://github.com/kathsherratt/spi-m-o/issues/23): how SPI-M came to work as it does, across successive outbreaks from FMD in 2001 to Exercise Pegasus in 2025. See the [potted history](history.qmd).
+- [A natural history of SPI-M](https://github.com/kathsherratt/spi-m-o/issues/23): how SPI-M came to work as it does, across successive outbreaks from FMD in 2001 to Exercise Pegasus in 2025. See [UK outbreaks](outbreaks.qmd).
 
 ## Sources
 
 - [SPI-M-O consensus statements](https://github.com/kathsherratt/spi-m-o/issues/1)
 - [COVID-19 Inquiry witness statements](https://github.com/kathsherratt/spi-m-o/issues/24)
-- [Sources of evidence from which to evaluate SPI-M](sources.qmd)
+- [UK outbreaks and modelling advice](outbreaks.qmd)
 
 ## Funding applications
 
