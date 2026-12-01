@@ -45,6 +45,24 @@ No fitting.
 
 Periods: 18 May 2020 (community testing opened to everyone with symptoms) to January 2021, split at the policy periods used in Luke's Chapter 1 (OxCGRT), with September 2020 (testing capacity crunch) separate.
 
+## Benchmark: Russell et al. 2020
+
+[Russell et al. 2020](https://doi.org/10.1186/s12916-020-01790-9) estimated symptomatic case ascertainment by country and over time, as the ratio of a baseline case fatality ratio (CFR) to each country's delay-adjusted CFR. Its estimates were influential in early planning, including for contact tracing. The method infers ascertainment from deaths; the Infection Survey lets us measure it.
+
+Assumptions the method relies on, each testable against the Infection Survey:
+
+| Assumption | What breaks it | Check |
+|---|---|---|
+| The baseline CFR, estimated elsewhere, transfers to England | Different age structure, care home deaths, treatment | Compare the implied infection fatality ratio with one from CIS infections and deaths |
+| Deaths are fully and consistently reported | Changes in death definitions and testing of the dead | Sensitivity to death series (28-day vs certificate-based) |
+| The age mix of cases is stable | Autumn 2020 shift of infections towards younger ages (students), which lowers the CFR without any change in ascertainment | Compare Russell-style ascertainment with CIS-measured ascertainment through September to October 2020 |
+| The onset-to-death delay is known and stable | Changing delays to death as treatment improved | Sensitivity to the delay distribution |
+
+The age-mix assumption links to [Munday et al. 2023](https://www.medrxiv.org/content/10.1101/2023.01.30.23285013v1), who attributed reversed model rankings between cases and infections to age-related reporting variation.
+
+The principled alternative is route three for p_s above: p_s = reported cases / (CIS infections × s), with no fatality ratio. Output: the two series side by side by period, where they diverge, and which assumption accounts for the divergence.
+This also serves as prior work for Chapter 2 of Luke's PhD.
+
 ## Design against achieved
 
 | Scenario | w_s, w_a | p_s, p_a | r | f_s, f_a |
@@ -64,12 +82,13 @@ Within each route this is the one-at-a-time version of the log decomposition in 
 ## Steps
 
 1. Extract inputs. For each term, record value, interval, population, period and citation in `data/covid19/other/tti-q-inputs.csv`. Kath checks each row against the source.
-2. Build f(t). A short R function that takes an infectiousness profile relative to onset and a delay distribution and returns the share of infectiousness after isolation. Two profiles, as a sensitivity analysis.
-3. Monte Carlo q per period and scenario in `R/tti-q.R`.
-4. Gap decomposition.
-5. Write-up as `notebook/drafts/tti-q.qmd`: one table (terms by period), one figure (q by period, designed against achieved, with decomposition bars). Render it directly and commit `_freeze/`, as in the README.
+2. Obtain the Russell et al. UK ascertainment time series (CMMID outputs or supplementary material; check whether it covers May 2020 to January 2021), and compute the CIS-based p_s for the same weeks.
+3. Build f(t). A short R function that takes an infectiousness profile relative to onset and a delay distribution and returns the share of infectiousness after isolation. Two profiles, as a sensitivity analysis.
+4. Monte Carlo q per period and scenario in `R/tti-q.R`.
+5. Gap decomposition.
+6. Write-up as `notebook/drafts/tti-q.qmd`: one table (terms by period), one figure (q by period, designed against achieved, with decomposition bars). Render it directly and commit `_freeze/`, as in the README.
 
-Expected effort: about a day, most of it in steps 1 and 2.
+Expected effort: one to two days, most of it in steps 1 to 3.
 
 ## Sources to verify before use
 
