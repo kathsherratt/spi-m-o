@@ -61,17 +61,36 @@ Assumptions the method relies on, each testable against the Infection Survey:
 The age-mix assumption links to [Munday et al. 2023](https://www.medrxiv.org/content/10.1101/2023.01.30.23285013v1), who attributed reversed model rankings between cases and infections to age-related reporting variation.
 
 The principled alternative is route three for p_s above: p_s = reported cases / (CIS infections × s), with no fatality ratio. Output: the two series side by side by period, where they diverge, and which assumption accounts for the divergence.
-This also serves as prior work for Chapter 2 of Luke's PhD.
 
 ## Design against achieved
 
 | Scenario | w_s, w_a | p_s, p_a | r | f_s, f_a |
 |---|---|---|---|---|
-| Designed | Literature | Assumptions in the TTI design models (e.g. Kucharski et al. 2020) | Design-model adherence | Design-model delay |
+| Designed | Literature | Assumptions in the TTI design models | Design-model adherence | Design-model delay |
 | Achieved | Literature | Estimated routes above | Smith et al. 2021 and CoMix | Test and Trace turnaround; screening frequency |
 
-Gap decomposition: replace one term at a time from achieved to designed, and record how much of the gap each closes.
-Within each route this is the one-at-a-time version of the log decomposition in `cis-ascertainment.qmd` (log of the route's contribution = log w + log p + log r + log f). With two routes added together, q no longer splits exactly on the log scale, so report the one-at-a-time changes and say so.
+The design models give the benchmark for q as designed:
+
+- [Kucharski et al. 2020](https://doi.org/10.1016/S1473-3099(20)30457-6), using BBC Pandemic contacts "under optimistic but plausible assumptions": self-isolation of symptomatic cases alone reduced transmission by 29% (isolating within the household) to 35% (outside it); 37% with household quarantine; 64% with manual tracing of all contacts. The first two figures are the designed counterpart of q here; the tracing figures belong to the q_trace extension.
+- [Hellewell et al. 2020](https://doi.org/10.1016/S2214-109X(20)30074-7) assumed isolation prevented all further transmission (r = 1 in our terms), and found the delay from onset to isolation mattered most when R0 was 1.5.
+
+Extract each model's assumed values for p, r and f, so the designed scenario uses their inputs rather than only their headline result.
+
+Gap decomposition: logarithmic mean Divisia index (LMDI). It keeps the log-scale decomposition of `cis-ascertainment.qmd` and stays exact when the two routes are added.
+
+For q = Σ_routes Π_terms x, the change from achieved (A) to designed (D) splits as
+
+Δq = Σ_routes Σ_terms L(q_route^D, q_route^A) × ln(x^D / x^A), with L(a, b) = (a − b) / (ln a − ln b)
+
+In plain English: within each route, a term's contribution is its log-ratio between scenarios (as in the single-route log decomposition), scaled by a weight L that converts the route's change from the log scale back to the q scale. The contributions add up to the whole gap, with no residual and no dependence on the order in which terms are swapped. A term shared by both routes (r) gets one contribution per route, summed.
+
+Epidemiological analogue: the same exact-decomposition problem as attributing a change in a crude rate to changes in stratum-specific rates and in population structure (the shift-share in the extensions of `cis-ascertainment.qmd`). LMDI is the standard exact solution when the total is a sum of products.
+
+Practicalities:
+
+- A term equal to zero in one scenario (e.g. p_a near zero) makes the log undefined. Replace zeros with a small value (e.g. 1e-10), which is the standard fix and changes the result negligibly.
+- Check: a Shapley decomposition (the average one-at-a-time effect over every order of swapping terms) is also exact. With about eight terms it needs 256 evaluations, which is cheap, and the two should broadly agree.
+- Reference to verify: Ang 2004, Energy Policy, on LMDI.
 
 ## Checks
 
@@ -85,22 +104,21 @@ Within each route this is the one-at-a-time version of the log decomposition in 
 2. Obtain the Russell et al. UK ascertainment time series (CMMID outputs or supplementary material; check whether it covers May 2020 to January 2021), and compute the CIS-based p_s for the same weeks.
 3. Build f(t). A short R function that takes an infectiousness profile relative to onset and a delay distribution and returns the share of infectiousness after isolation. Two profiles, as a sensitivity analysis.
 4. Monte Carlo q per period and scenario in `R/tti-q.R`.
-5. Gap decomposition.
+5. Gap decomposition by LMDI, with Shapley as a check.
 6. Write-up as `notebook/drafts/tti-q.qmd`: one table (terms by period), one figure (q by period, designed against achieved, with decomposition bars). Render it directly and commit `_freeze/`, as in the README.
 
 Expected effort: one to two days, most of it in steps 1 to 3.
 
 ## Sources to verify before use
 
-Verified (PubMed): Fraser et al. 2004; Smith et al. 2021; Russell et al. 2020; Contreras et al. 2021.
+Verified (PubMed): Fraser et al. 2004; Smith et al. 2021; Russell et al. 2020; Contreras et al. 2021; Kucharski et al. 2020; Hellewell et al. 2020.
 
 Not yet verified:
 
 - Asymptomatic proportion meta-analysis (e.g. Buitrago-Garcia et al.)
 - Infectiousness profile and presymptomatic share (e.g. He et al. 2020; Ferretti et al. 2020)
-- Kucharski et al. 2020, Lancet Infectious Diseases (TTI effectiveness under assumed adherence)
-- Hellewell et al. 2020, Lancet Global Health (contact tracing and isolation)
 - Fetzer and Graeber 2021, PNAS (contact tracing natural experiment)
+- Ang 2004, Energy Policy (LMDI decomposition)
 - NHS Test and Trace weekly statistics (turnaround times, test volumes)
 
 ## Risks
