@@ -7,7 +7,7 @@ Related: `notebook/drafts/cis-ascertainment.qmd`; the "Conceptual model" tab of 
 
 ## Goal
 
-Estimate q(t), the share of transmission prevented by detecting and isolating symptomatic cases, for England from May 2020 to January 2021, using published values only.
+Estimate q(t), the share of transmission prevented by detecting and isolating cases (symptomatic cases through test-seeking, asymptomatic ones through screening), for England from May 2020 to January 2021, using published values only.
 
 Output: one estimate with an interval per period, for TTI as designed and TTI as achieved, and the term that accounts for most of the gap between them.
 
@@ -21,16 +21,24 @@ Use: to decide whether the conceptual model (detection appears in both the trans
 
 ## The calculation
 
-q(t) ≈ s × p(t) × r(t) × f(t)
+q(t) ≈ w_s × p_s(t) × r(t) × f_s(t) + w_a × p_a(t) × r(t) × f_a(t)
 
-In plain English: the share of transmission prevented is the share of infections that are symptomatic, times the share of those detected, times how much detection cuts onward contacts, times how much infectiousness is left by the time isolation starts.
+In plain English: transmission comes from symptomatic and asymptomatic infections. For each route, the share prevented is that route's share of all transmission, times the share of its infections detected, times how much detection cuts onward contacts, times how much infectiousness is left by the time isolation starts. The symptomatic route is detected by test-seeking; the asymptomatic route only by screening (healthcare and care home staff, hospital admissions, traced contacts).
 
 | Term | Meaning | Candidate sources | Notes |
 |---|---|---|---|
-| s | Share of infections that are symptomatic | Meta-analyses of asymptomatic proportion; CIS symptoms among PCR-positives as a check | Roughly constant before variants and vaccination |
-| p(t) | Share of symptomatic infections detected (case ascertainment among symptomatic, e·k·d) | Three routes: [Russell et al. 2020](https://doi.org/10.1186/s12916-020-01790-9) time-varying UK estimates; Smith et al. 2021 test-requesting; reported cases / (CIS infections × s) | Compare the three routes; disagreement is itself informative |
-| r(t) | Relative reduction in onward transmission once a case knows its status | Smith et al. 2021 adherence; share of contacts in the household from CoMix (isolation at home does little for household contacts) | r = adherence × share of transmission outside the household, as a first pass |
-| f(t) | Share of an index case's infectiousness remaining after isolation starts | Published infectiousness profile relative to symptom onset; NHS Test and Trace turnaround times for the onset-to-result delay | Integral of the profile from onset + delay onwards |
+| w_s, w_a | Share of transmission from symptomatic and asymptomatic infections | Asymptomatic proportion (meta-analyses; CIS symptoms among PCR-positives as a check) and relative infectiousness of asymptomatic infection | w_s = s / (s + (1 − s) × ρ), with s the symptomatic share and ρ the relative infectiousness; w_a = 1 − w_s. Weighting by s alone would overstate the symptomatic route if asymptomatic infections transmit less |
+| p_s(t) | Share of symptomatic infections detected (case ascertainment among symptomatic, e·k·d) | Three routes: [Russell et al. 2020](https://doi.org/10.1186/s12916-020-01790-9) time-varying UK estimates; Smith et al. 2021 test-requesting; reported cases / (CIS infections × s) | Compare the three routes; disagreement is itself informative |
+| p_a(t) | Share of asymptomatic infections detected by screening | Pillar 1 and 2 asymptomatic testing volumes; screened groups' share of the population; CIS PCR-positives without symptoms who report a test outside the study | Small in 2020 but not zero. Grows with mass lateral flow testing in 2021 |
+| r(t) | Relative reduction in onward transmission once a case knows its status | Smith et al. 2021 adherence; share of contacts in the household from CoMix (isolation at home does little for household contacts) | r = adherence × share of transmission outside the household, as a first pass. Assumed the same for both routes |
+| f_s(t) | Share of a symptomatic case's infectiousness remaining after isolation starts | Published infectiousness profile relative to symptom onset; NHS Test and Trace turnaround times for the onset-to-result delay | Integral of the profile from onset + delay onwards |
+| f_a(t) | The same for an asymptomatic case detected by screening | Infectiousness profile; screening frequency (e.g. weekly staff testing) | Detection falls at a random point in the infectious period, so roughly half the infectiousness remains on average, less the result delay |
+
+Test accuracy:
+
+- Sensitivity enters q: a false negative is a missed detection, so p_s and p_a are the products of being tested and testing positive when infected. Sensitivity of PCR by days since infection is available; fold it into p as a multiplier, or leave it in the interval on p.
+- Specificity does not enter q: a false positive isolates someone who was not infectious, so it prevents no transmission. It enters the observation side instead, as a floor on reported cases at low prevalence (the "floor" note in `cis-ascertainment.qmd`). Out of scope here.
+- Both can sit in an error term for the first pass. The asymptomatic route is worth keeping explicit, because it is the route that grows from 2021 and the comparison with the symptomatic route is informative in itself.
 
 Uncertainty: give each term a range from reported intervals, draw 10,000 times, and report the median and 90% interval of q per period.
 No fitting.
@@ -39,13 +47,13 @@ Periods: 18 May 2020 (community testing opened to everyone with symptoms) to Jan
 
 ## Design against achieved
 
-| Scenario | s | p | r | f |
+| Scenario | w_s, w_a | p_s, p_a | r | f_s, f_a |
 |---|---|---|---|---|
 | Designed | Literature | Assumptions in the TTI design models (e.g. Kucharski et al. 2020) | Design-model adherence | Design-model delay |
-| Achieved | Literature | Estimated routes above | Smith et al. 2021 and CoMix | Test and Trace turnaround |
+| Achieved | Literature | Estimated routes above | Smith et al. 2021 and CoMix | Test and Trace turnaround; screening frequency |
 
 Gap decomposition: replace one term at a time from achieved to designed, and record how much of the gap each closes.
-This is the one-at-a-time version of the log decomposition in `cis-ascertainment.qmd`: log q = log s + log p + log r + log f.
+Within each route this is the one-at-a-time version of the log decomposition in `cis-ascertainment.qmd` (log of the route's contribution = log w + log p + log r + log f). With two routes added together, q no longer splits exactly on the log scale, so report the one-at-a-time changes and say so.
 
 ## Checks
 
@@ -85,6 +93,7 @@ Not yet verified:
 ## Out of scope, first pass
 
 - Tracing and quarantine of contacts (a second term, q_trace). Extension once q is done.
-- Asymptomatic and mass lateral flow testing (from 2021).
+- Mass lateral flow testing (from 2021). Asymptomatic screening before then is in the p_a term.
+- Test specificity (observation side only).
 - Vaccination and variants.
 - Fitting the joint model.
