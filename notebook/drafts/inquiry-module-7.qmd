@@ -1,0 +1,35 @@
+---
+title: "Inquiry Module 7: Test, Trace and Isolate"
+---
+
+<!-- Substack draft, recovered from Claude session 2026-11-20. Not yet published. -->
+
+Fresh from the UK Covid-19 Inquiry: final report on the “Test, Trace and Isolate” system (Module 7). It covers diagnostic testing capacity, tracing of exposed contacts, and support to isolate. Strictly from my perspective, I think it’s one of the most scientifically relevant Inquiry reports, and worth a look. Here’s a few notes from my first quick look through.
+
+So far, this report reads to me as assessing delivery of the TTI system as it was. It’s necessary given this was unquestionably abysmal and corrupt. Support to self-isolate was particularly appalling in a country with a proud welfare tradition. So I can see why this is so salient.
+
+That said: I’m frustrated that the Inquiry missed an opportunity to evaluate TTI as part of the wider system of producing evidence for informing decision-making. For example, here’s a rather brutal line from the report:
+
+Without the surveillance of the population offered by community testing, decision-makers had no idea of the extent of community transmission and any attempt at containment of the virus was doomed to fail.
+
+I think this is true but not very helpful. Attempting to estimate community transmission was a major focus of SPI-M-O, from the start. So it seems odd not to have any modeller views on whether TTI was useful to the attempt, within the TTI evaluation module.
+
+One reflection is that TTI was best when triangulated against a range of data sources to learn who was infected and who was at risk of further transmission (with ONS-Community Infection Survey, and contact surveys, top of mind). From what I can see, these surveys were not mentioned in the TTI module report at all.
+
+What next? The module recommends a new UK-wide test, trace and isolate system, with a digital contact tracing tool. This sounds like a great idea if taken seriously. Remember how in October 2020, TTI accidentally lost track of “15-20%” cases because it ran out of rows in an Excel sheet...? Let’s not have that again! (Sadly that spectacular example of database fun passes unmentioned in the TTI report.) 
+
+Given that baseline, my hope for better might be ambitious, but: what if we could design a TTI system with a view of producing robust evidence for population-level decision-making; to inform / be informed by representative prevalence surveys, and allow for linkage to, for example, contact surveys, or electronic health records.
+
+Bonus for researchers. The report also points to some nice questions squarely in the realm of modelling research...
+
+(1) Paramaterising adherence to PHSM? Pretty key in our assumptions, but there is “no consensus for how adherence to self-isolation should be monitored”. 
+
+(2) Estimating workforce capacity needed for manual contact tracing, at different levels of prevalence.
+
+(3) Border control measures, and the “scenarios in which they will be effective and proportionate”.
+
+I’d really, really love to hear from others interested in evaluating TTI from a scientific perspective.
+
+Big caveat on all this: my views are based on the summary, a light read of a few of the relevant chapters, and some keyword text searches. This is my new bedtime reading (so fun) so views will update as I read in depth.
+
+Seriously please get in touch. If left unchecked I’m an inch away from giving in to setting up a substack soapbox. Oh shoot.
