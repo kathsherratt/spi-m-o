@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-04-23">
+
+<title>UK outbreaks and modelling advice – SPI-M-O</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">SPI-M-O</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#timeline" id="toc-timeline" class="nav-link active" data-scroll-target="#timeline">Timeline</a></li>
+  <li><a href="#prehistory" id="toc-prehistory" class="nav-link" data-scroll-target="#prehistory">Prehistory</a></li>
+  <li><a href="#spi-m-background" id="toc-spi-m-background" class="nav-link" data-scroll-target="#spi-m-background">SPI-M background</a></li>
+  <li><a href="#outbreaks" id="toc-outbreaks" class="nav-link" data-scroll-target="#outbreaks">Outbreaks</a>
+  <ul class="collapse">
+  <li><a href="#hivaids" id="toc-hivaids" class="nav-link" data-scroll-target="#hivaids">HIV/AIDS</a></li>
+  <li><a href="#bsevcjd" id="toc-bsevcjd" class="nav-link" data-scroll-target="#bsevcjd">BSE/vCJD</a></li>
+  <li><a href="#foot-and-mouth-disease-2001" id="toc-foot-and-mouth-disease-2001" class="nav-link" data-scroll-target="#foot-and-mouth-disease-2001">Foot and mouth disease, 2001</a></li>
+  <li><a href="#sars-2003" id="toc-sars-2003" class="nav-link" data-scroll-target="#sars-2003">SARS, 2003</a></li>
+  <li><a href="#h1n1-2009" id="toc-h1n1-2009" class="nav-link" data-scroll-target="#h1n1-2009">H1N1, 2009</a></li>
+  <li><a href="#ebola-2014" id="toc-ebola-2014" class="nav-link" data-scroll-target="#ebola-2014">Ebola, 2014</a></li>
+  <li><a href="#zika-2016" id="toc-zika-2016" class="nav-link" data-scroll-target="#zika-2016">Zika, 2016</a></li>
+  <li><a href="#exercise-cygnus-20162018-exercise" id="toc-exercise-cygnus-20162018-exercise" class="nav-link" data-scroll-target="#exercise-cygnus-20162018-exercise">Exercise Cygnus, 2016–2018 (exercise)</a></li>
+  <li><a href="#covid-19-20202022" id="toc-covid-19-20202022" class="nav-link" data-scroll-target="#covid-19-20202022">COVID-19, 2020–2022</a></li>
+  <li><a href="#mpox-2022" id="toc-mpox-2022" class="nav-link" data-scroll-target="#mpox-2022">mpox, 2022</a></li>
+  <li><a href="#exercise-pegasus-2025-exercise" id="toc-exercise-pegasus-2025-exercise" class="nav-link" data-scroll-target="#exercise-pegasus-2025-exercise">Exercise Pegasus, 2025 (exercise)</a></li>
+  </ul></li>
+  <li><a href="#threads-across-outbreaks" id="toc-threads-across-outbreaks" class="nav-link" data-scroll-target="#threads-across-outbreaks">Threads across outbreaks</a>
+  <ul class="collapse">
+  <li><a href="#evaluation-quality-criteria-and-lessons-learned" id="toc-evaluation-quality-criteria-and-lessons-learned" class="nav-link" data-scroll-target="#evaluation-quality-criteria-and-lessons-learned">Evaluation: quality criteria and lessons learned</a></li>
+  <li><a href="#crisis-shapes-the-modeller" id="toc-crisis-shapes-the-modeller" class="nav-link" data-scroll-target="#crisis-shapes-the-modeller">Crisis shapes the modeller</a></li>
+  <li><a href="#choice-of-control-target" id="toc-choice-of-control-target" class="nav-link" data-scroll-target="#choice-of-control-target">Choice of control target</a></li>
+  <li><a href="#matthew-effect" id="toc-matthew-effect" class="nav-link" data-scroll-target="#matthew-effect">Matthew effect</a></li>
+  <li><a href="#methods-travel-with-people" id="toc-methods-travel-with-people" class="nav-link" data-scroll-target="#methods-travel-with-people">Methods travel with people</a></li>
+  <li><a href="#evidence-versus-advice-and-risk-framing" id="toc-evidence-versus-advice-and-risk-framing" class="nav-link" data-scroll-target="#evidence-versus-advice-and-risk-framing">Evidence versus advice, and risk framing</a></li>
+  <li><a href="#consensus-versus-championchallenger" id="toc-consensus-versus-championchallenger" class="nav-link" data-scroll-target="#consensus-versus-championchallenger">Consensus versus champion/challenger</a></li>
+  </ul></li>
+  <li><a href="#other-sources" id="toc-other-sources" class="nav-link" data-scroll-target="#other-sources">Other sources</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">UK outbreaks and modelling advice</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Notes</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">April 23, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Central reference for UK outbreaks since the 1980s: what happened, who advised, what they produced, and how it was later judged. Drafts that draw on it: <a href="../drafts/natural-history.qmd">natural history of SPI-M</a>, <a href="../drafts/uk-modelling-expertise.qmd">UK modelling expertise</a>, <a href="../drafts/lessons-learned.qmd">lessons learned</a>.</p>
+<section id="timeline" class="level2">
+<h2 class="anchored" data-anchor-id="timeline">Timeline</h2>
+<p>Cells filled only from notes already in this repo. Blank means not yet checked.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Years</th>
+<th>Outbreak</th>
+<th>Pathogen, host</th>
+<th>Advisory body</th>
+<th>Post-event review</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1980s–</td>
+<td>HIV/AIDS</td>
+<td>HIV, human</td>
+<td></td>
+<td>Cox report (1988); Day report follow-ups (1990, 1993); Acheson report (1988)</td>
+<td><a href="../drafts/uk-modelling-expertise.qmd">expertise</a></td>
+</tr>
+<tr class="even">
+<td>1986–</td>
+<td>BSE/vCJD</td>
+<td>prion, cattle and human</td>
+<td></td>
+<td>Phillips Inquiry (2000)</td>
+<td><a href="../drafts/natural-history.qmd">natural history</a>, <a href="../drafts/uk-modelling-expertise.qmd">expertise</a></td>
+</tr>
+<tr class="odd">
+<td>2001</td>
+<td>Foot and mouth disease</td>
+<td>FMD virus, livestock</td>
+<td>Ad hoc: Imperial, Cambridge, Edinburgh</td>
+<td>Royal Society inquiry (Follett 2002)</td>
+<td><a href="../drafts/uk-modelling-expertise.qmd">expertise</a></td>
+</tr>
+<tr class="even">
+<td>2003</td>
+<td>SARS</td>
+<td>SARS-CoV, human</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>2009</td>
+<td>H1N1</td>
+<td>influenza A(H1N1), human</td>
+<td>SAGE, SPI-M-O</td>
+<td>Hine Review</td>
+<td><a href="https://github.com/kathsherratt/spi-m-o/issues/25">#25</a></td>
+</tr>
+<tr class="even">
+<td>2014</td>
+<td>Ebola</td>
+<td>Ebola virus, human (West Africa)</td>
+<td>SAGE, SPI-M-O</td>
+<td>Science and Technology Committee report</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>2016</td>
+<td>Zika</td>
+<td>Zika virus, human</td>
+<td>Precautionary SAGE</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2016</td>
+<td>Exercise Cygnus (exercise)</td>
+<td>influenza, simulated</td>
+<td>SPI-M</td>
+<td>Exercise Cygnus report</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>2020–22</td>
+<td>COVID-19</td>
+<td>SARS-CoV-2, human</td>
+<td>SAGE, SPI-M-O</td>
+<td>COVID-19 Inquiry</td>
+<td><a href="https://github.com/kathsherratt/spi-m-o/issues/1">#1</a>, <a href="https://github.com/kathsherratt/spi-m-o/issues/22">#22</a>, <a href="https://github.com/kathsherratt/spi-m-o/issues/24">#24</a>, <a href="../../notebook/pages/explore-r-gr.html">explore-r-gr</a>, <a href="../../notebook/pages/inquiry-evaluation.html">inquiry</a></td>
+</tr>
+<tr class="even">
+<td>2022</td>
+<td>mpox</td>
+<td>MPXV, human</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>2025</td>
+<td>Exercise Pegasus (exercise)</td>
+<td>pandemic, simulated</td>
+<td>DHSC, UKHSA, SPI-M</td>
+<td></td>
+<td><a href="https://github.com/kathsherratt/spi-m-o/issues/19">#19</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="prehistory" class="level2">
+<h2 class="anchored" data-anchor-id="prehistory">Prehistory</h2>
+<p>Background only, no slots.</p>
+<ul>
+<li>1918 influenza</li>
+<li>1957 H2N2</li>
+<li>1968 H3N2. From the Viboud meeting note: “h1n1 replaced pre-1918; H3n2 replaced h2n2 in 1968”</li>
+<li>TODO: Kath</li>
+</ul>
+</section>
+<section id="spi-m-background" class="level2">
+<h2 class="anchored" data-anchor-id="spi-m-background">SPI-M background</h2>
+<p>SPI-M-O is called in response to national emergencies, at which point it becomes a formal subcommittee of SAGE. Its mandate is to have two co-chairs (one academic, one policy) and voluntary contribution from academics recruited and invited by those chairs.</p>
+<p>This structure grew out of the ad hoc modelling support provided during the 2001 foot and mouth disease outbreak, when groups from Imperial, Cambridge, and Edinburgh were informally asked to assist. Those same groups, and others, were then formally convened under SAGE for the 2009 H1N1 pandemic. The public inquiry that followed (the Hine Review, 2012) recommended that modelling should more clearly demarcate evidence from advice, and better integrate with SPI-B.</p>
+<p>After 2009, SPI-M became a standing group attached to the Department of Health, maintaining a network of modellers and keeping preparedness models under review. It was operationalised again for 2014 Ebola, 2016 Zika, and the 2018 simulation Exercise Cygnus, before the sustained activation of 2020-2022.</p>
+</section>
+<section id="outbreaks" class="level2">
+<h2 class="anchored" data-anchor-id="outbreaks">Outbreaks</h2>
+<p>Each outbreak has the same slots. Summaries marked UNEDITED come from the earlier potted history: checked for sense but not sources.</p>
+<section id="hivaids" class="level3">
+<h3 class="anchored" data-anchor-id="hivaids">HIV/AIDS</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="advisory-structure" class="level4">
+<h4 class="anchored" data-anchor-id="advisory-structure">Advisory structure</h4>
+</section>
+<section id="people-and-groups" class="level4">
+<h4 class="anchored" data-anchor-id="people-and-groups">People and groups</h4>
+<ul>
+<li>Anderson and May’s own first crisis arguably AIDS (1991 textbook); BSE the first crisis for the next cohort (Ferguson, Donnelly, Ghani: check)</li>
+<li>Methods travel with people: BSE back-calculation adapted from HIV/AIDS incidence work (<a href="https://researchonline.lshtm.ac.uk/13527">Donnelly et al.&nbsp;2003</a>)</li>
+</ul>
+</section>
+<section id="outputs" class="level4">
+<h4 class="anchored" data-anchor-id="outputs">Outputs</h4>
+</section>
+<section id="data" class="level4">
+<h4 class="anchored" data-anchor-id="data">Data</h4>
+</section>
+<section id="evaluation" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation">Evaluation</h4>
+<p>Cox report (HMSO, 1988) - Day report follow-ups (1990, 1993) Isham’s 1988 review in JRSS A the Acheson report (1988)</p>
+</section>
+<section id="links" class="level4">
+<h4 class="anchored" data-anchor-id="links">Links</h4>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="bsevcjd" class="level3">
+<h3 class="anchored" data-anchor-id="bsevcjd">BSE/vCJD</h3>
+<p>Start from BSE: just predates SPI-M; Phillips Inquiry (2000) and May’s 1997 guidelines reshaped UK science advice. From <a href="../drafts/natural-history.qmd">natural history</a>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="advisory-structure-1" class="level4">
+<h4 class="anchored" data-anchor-id="advisory-structure-1">Advisory structure</h4>
+<ul>
+<li>Not confirmed: Anderson on SEAC</li>
+</ul>
+</section>
+<section id="people-and-groups-1" class="level4">
+<h4 class="anchored" data-anchor-id="people-and-groups-1">People and groups</h4>
+<ul>
+<li>Methods travel with people: BSE back-calculation adapted from HIV/AIDS incidence work (<a href="https://researchonline.lshtm.ac.uk/13527">Donnelly et al.&nbsp;2003</a>); Anderson’s group carried modelling from BSE into FMD 2001</li>
+<li>Two channels from one partnership: May (CSA 1995-2000) reshaped the rules for advice after BSE (<a href="https://royalsociety.org/-/media/policy/publications/1998/10150.pdf">1997 guidelines</a>); Anderson carried models into advice</li>
+</ul>
+</section>
+<section id="outputs-1" class="level4">
+<h4 class="anchored" data-anchor-id="outputs-1">Outputs</h4>
+</section>
+<section id="data-1" class="level4">
+<h4 class="anchored" data-anchor-id="data-1">Data</h4>
+</section>
+<section id="evaluation-1" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-1">Evaluation</h4>
+<ul>
+<li>Cummings 2010, <em>Rethinking the BSE Crisis</em>, ch.&nbsp;“Learning the Lessons of the BSE Crisis” (Zotero, annotated)</li>
+</ul>
+</section>
+<section id="links-1" class="level4">
+<h4 class="anchored" data-anchor-id="links-1">Links</h4>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="foot-and-mouth-disease-2001" class="level3">
+<h3 class="anchored" data-anchor-id="foot-and-mouth-disease-2001">Foot and mouth disease, 2001</h3>
+<p>UNEDITED. The 2001 FMD outbreak was one of the first times mathematical models were used in real time to directly inform disease control policy in the UK. Three independent modelling groups (Imperial, Cambridge, Edinburgh) produced competing models that informed the controversial contiguous culling policy. The experience was formative but contentious: a <a href="https://royalsocietypublishing.org/doi/10.1098/rspb.2008.0006">retrospective assessment</a> found significant disagreements between them. There was no formal advisory structure equivalent to SPI-M at this point – modellers were brought in ad hoc. The key lesson was that multiple models giving different answers required some mechanism for synthesis and arbitration.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="advisory-structure-2" class="level4">
+<h4 class="anchored" data-anchor-id="advisory-structure-2">Advisory structure</h4>
+</section>
+<section id="people-and-groups-2" class="level4">
+<h4 class="anchored" data-anchor-id="people-and-groups-2">People and groups</h4>
+<ul>
+<li>Anderson’s group carried modelling from BSE into FMD 2001, Anderson as David King’s chief FMD adviser</li>
+<li>Not confirmed: May’s role in the Royal Society FMD inquiry (Follett 2002)</li>
+</ul>
+</section>
+<section id="outputs-2" class="level4">
+<h4 class="anchored" data-anchor-id="outputs-2">Outputs</h4>
+</section>
+<section id="data-2" class="level4">
+<h4 class="anchored" data-anchor-id="data-2">Data</h4>
+</section>
+<section id="evaluation-2" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-2">Evaluation</h4>
+</section>
+<section id="links-2" class="level4">
+<h4 class="anchored" data-anchor-id="links-2">Links</h4>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="sars-2003" class="level3">
+<h3 class="anchored" data-anchor-id="sars-2003">SARS, 2003</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="advisory-structure-3" class="level4">
+<h4 class="anchored" data-anchor-id="advisory-structure-3">Advisory structure</h4>
+</section>
+<section id="people-and-groups-3" class="level4">
+<h4 class="anchored" data-anchor-id="people-and-groups-3">People and groups</h4>
+</section>
+<section id="outputs-3" class="level4">
+<h4 class="anchored" data-anchor-id="outputs-3">Outputs</h4>
+</section>
+<section id="data-3" class="level4">
+<h4 class="anchored" data-anchor-id="data-3">Data</h4>
+</section>
+<section id="evaluation-3" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-3">Evaluation</h4>
+</section>
+<section id="links-3" class="level4">
+<h4 class="anchored" data-anchor-id="links-3">Links</h4>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="h1n1-2009" class="level3">
+<h3 class="anchored" data-anchor-id="h1n1-2009">H1N1, 2009</h3>
+<p>UNEDITED. SPI-M-O was formally convened in 2009 for the H1N1 pandemic, as part of the SAGE advisory architecture. This appears to be the first time SPI-M operated as a named, structured body (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9525209/">Medley, 2022</a>). It sat under SAGE alongside SPI-B (behaviour) and SPI-B&amp;C (behaviour and communication). The <a href="https://assets.publishing.service.gov.uk/media/5a7975f1ed915d0422068a10/the2009influenzapandemic-review.pdf">independent review of the UK’s swine flu response</a> (the Hine Review) examined the advisory structures, and notably recommended modelling should more clearly demarcate evidence from advice and better integrate with SPI-B. Between pandemics, SPI-M became a standing group attached to the Department of Health, maintaining a network of modellers and keeping preparedness models under review. It published a <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/756738/SPI-M_modelling_summary_final.pdf">modelling summary for pandemic influenza</a> in 2018 that codified planning assumptions (95% of cases over 9 weeks, 50% in a 3-week peak) used in subsequent exercises.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="advisory-structure-4" class="level4">
+<h4 class="anchored" data-anchor-id="advisory-structure-4">Advisory structure</h4>
+</section>
+<section id="people-and-groups-4" class="level4">
+<h4 class="anchored" data-anchor-id="people-and-groups-4">People and groups</h4>
+<ul>
+<li><a href="https://github.com/kathsherratt/spi-m-o/issues/25">Starter list of SPI-M contributors</a></li>
+</ul>
+</section>
+<section id="outputs-4" class="level4">
+<h4 class="anchored" data-anchor-id="outputs-4">Outputs</h4>
+<ul>
+<li><a href="https://webarchive.nationalarchives.gov.uk/ukgwa/+/www.dh.gov.uk/ab/SPI/DH_095904">SPI-M-O terms of reference and membership</a></li>
+<li>An <a href="https://webarchive.nationalarchives.gov.uk/ukgwa/20110609133736/http://www.dh.gov.uk/ab/SPI/DH_118862">example consensus statement</a></li>
+<li>The <a href="https://webarchive.nationalarchives.gov.uk/ukgwa/20110609133736/http://www.dh.gov.uk/ab/SPI/DH_118862">archive of consensus statements</a></li>
+</ul>
+</section>
+<section id="data-4" class="level4">
+<h4 class="anchored" data-anchor-id="data-4">Data</h4>
+</section>
+<section id="evaluation-4" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-4">Evaluation</h4>
+<ul>
+<li>Post-event Inquiry <a href="https://www.gov.uk/government/publications/independent-review-into-the-response-to-the-2009-swine-flu-pandemic">Hine report</a></li>
+<li>A few selected witness statements submitted to Inquiry:
+<ul>
+<li><a href="https://assets.publishing.service.gov.uk/media/5a79d52240f0b670a8025c17/doh.pdf">Department of Health</a></li>
+<li><a href="https://assets.publishing.service.gov.uk/media/5a79ec1140f0b670a80266c6/hpa-march31_0.pdf">Health protection authority</a></li>
+<li><a href="https://assets.publishing.service.gov.uk/media/5a79cf15ed915d042206b304/govt-office-science_0.pdf">Gov.&nbsp;Office of Science</a></li>
+</ul></li>
+</ul>
+</section>
+<section id="links-4" class="level4">
+<h4 class="anchored" data-anchor-id="links-4">Links</h4>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="ebola-2014" class="level3">
+<h3 class="anchored" data-anchor-id="ebola-2014">Ebola, 2014</h3>
+<p>UNEDITED. SAGE was activated for the West African Ebola outbreak, and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8165593/">SPI-M-O was convened</a> alongside it. However, COBR convened in July 2014 but SAGE was not activated until October – a three-month gap examined by a <a href="https://publications.parliament.uk/pa/cm201516/cmselect/cmsctech/469/46906.htm">Science and Technology Committee report</a> on science in emergencies. Ebola also raised the question of SPI-M’s scope: it was designed around pandemic influenza but was being asked to advise on a very different pathogen and epidemiological context.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="advisory-structure-5" class="level4">
+<h4 class="anchored" data-anchor-id="advisory-structure-5">Advisory structure</h4>
+</section>
+<section id="people-and-groups-5" class="level4">
+<h4 class="anchored" data-anchor-id="people-and-groups-5">People and groups</h4>
+</section>
+<section id="outputs-5" class="level4">
+<h4 class="anchored" data-anchor-id="outputs-5">Outputs</h4>
+</section>
+<section id="data-5" class="level4">
+<h4 class="anchored" data-anchor-id="data-5">Data</h4>
+</section>
+<section id="evaluation-5" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-5">Evaluation</h4>
+</section>
+<section id="links-5" class="level4">
+<h4 class="anchored" data-anchor-id="links-5">Links</h4>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="zika-2016" class="level3">
+<h3 class="anchored" data-anchor-id="zika-2016">Zika, 2016</h3>
+<p>UNEDITED. A “Precautionary SAGE” (Pre-SAGE) was activated for Zika, a lighter-touch mechanism for assessing emerging threats when COBR had not been formally convened. <a href="https://www.gov.uk/government/publications/sage-minutes-zika-outbreak-2016">SAGE minutes from the Zika response</a> are published.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="advisory-structure-6" class="level4">
+<h4 class="anchored" data-anchor-id="advisory-structure-6">Advisory structure</h4>
+</section>
+<section id="people-and-groups-6" class="level4">
+<h4 class="anchored" data-anchor-id="people-and-groups-6">People and groups</h4>
+</section>
+<section id="outputs-6" class="level4">
+<h4 class="anchored" data-anchor-id="outputs-6">Outputs</h4>
+</section>
+<section id="data-6" class="level4">
+<h4 class="anchored" data-anchor-id="data-6">Data</h4>
+</section>
+<section id="evaluation-6" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-6">Evaluation</h4>
+</section>
+<section id="links-6" class="level4">
+<h4 class="anchored" data-anchor-id="links-6">Links</h4>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-cygnus-20162018-exercise" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-cygnus-20162018-exercise">Exercise Cygnus, 2016–2018 (exercise)</h3>
+<p>UNEDITED. <a href="https://www.gov.uk/government/publications/uk-pandemic-preparedness/exercise-cygnus-report-accessible-report">Exercise Cygnus</a> (2016) was a Tier 1 national pandemic preparedness exercise simulating an influenza pandemic. SPI-M modelling informed the scenario parameters (absenteeism levels of 30-35% based on SPI-M figures). A notable finding was a “<a href="https://www.gov.uk/government/publications/uk-pandemic-preparedness/exercise-cygnus-report-accessible-report">lack of clarity about where modelling data could be accessed from for planning purposes</a>” – local resilience forums didn’t know how to get modelling support. The 2018 <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/756738/SPI-M_modelling_summary_final.pdf">SPI-M modelling summary</a> was published after these exercises.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="advisory-structure-7" class="level4">
+<h4 class="anchored" data-anchor-id="advisory-structure-7">Advisory structure</h4>
+</section>
+<section id="people-and-groups-7" class="level4">
+<h4 class="anchored" data-anchor-id="people-and-groups-7">People and groups</h4>
+</section>
+<section id="outputs-7" class="level4">
+<h4 class="anchored" data-anchor-id="outputs-7">Outputs</h4>
+</section>
+<section id="data-7" class="level4">
+<h4 class="anchored" data-anchor-id="data-7">Data</h4>
+</section>
+<section id="evaluation-7" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-7">Evaluation</h4>
+</section>
+<section id="links-7" class="level4">
+<h4 class="anchored" data-anchor-id="links-7">Links</h4>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="covid-19-20202022" class="level3">
+<h3 class="anchored" data-anchor-id="covid-19-20202022">COVID-19, 2020–2022</h3>
+<p>UNEDITED. SPI-M-O was activated as a <a href="https://www.gov.uk/government/organisations/scientific-advisory-group-for-emergencies/about">formal sub-group of SAGE</a> at the start of the pandemic – its largest and most sustained activation. As <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9525209/">Medley (2022)</a> describes, SPI-M-O operated as a committee of independent academics working with a government secretariat, producing weekly consensus statements addressing questions from policymakers, “largely written by civil servants” but drawing on modelling contributions from members. The R value and growth rate estimates became the group’s signature product. Key developments during COVID included rapid expansion of membership; consensus statements produced at a pace and volume far beyond anything in previous activations; the “equal consensus” model where multiple independent analyses were combined; and growing tension between SPI-M’s role as evidence synthesiser and as challenger of UKHSA’s own analytical capacity.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="advisory-structure-8" class="level4">
+<h4 class="anchored" data-anchor-id="advisory-structure-8">Advisory structure</h4>
+</section>
+<section id="people-and-groups-8" class="level4">
+<h4 class="anchored" data-anchor-id="people-and-groups-8">People and groups</h4>
+<ul>
+<li><a href="https://github.com/kathsherratt/spi-m-o/issues/25">Starter list of SPI-M contributors</a></li>
+</ul>
+</section>
+<section id="outputs-8" class="level4">
+<h4 class="anchored" data-anchor-id="outputs-8">Outputs</h4>
+<section id="spi-m" class="level5">
+<h5 class="anchored" data-anchor-id="spi-m">SPI-M</h5>
+<ul>
+<li>Model descriptions - https://www.gov.uk/government/publications/reproduction-number-r-and-growth-rate-methodology/reproduction-number-r-and-growth-rate-methodology</li>
+<li>R and growth rate
+<ul>
+<li><a href="https://assets.publishing.service.gov.uk/media/63a46e3ed3bf7f375c7d833d/221221_R_and_growth_rate_time_series_for_publication_v1.0.ods">Collated data download</a></li>
+<li><a href="https://www.gov.uk/government/publications/consensus-statements-on-covid-19">EMRG consensus statements</a>
+<ul>
+<li>weekly: 2021-07-21 to 2022-03-30</li>
+<li>fortnightly: 2022-04-13 to 2022-12-21</li>
+</ul></li>
+</ul></li>
+<li>Medium term projections
+<ul>
+<li><a href="https://www.gov.uk/government/publications/consensus-statements-on-covid-19">EMRG MTPs</a>
+<ul>
+<li>fortnightly: 2022-04-13 to 2022-12-21</li>
+</ul></li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="data-8" class="level4">
+<h4 class="anchored" data-anchor-id="data-8">Data</h4>
+<ul>
+<li><a href="https://coronavirus.data.gov.uk/">PHE dashboard</a></li>
+<li><a href="https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/conditionsanddiseases/bulletins/coronaviruscovid19infectionsurveypilot/latest">ONS-CIS</a></li>
+<li><a href="https://www.gov.uk/government/collections/monthly-results-for-react-1-studies">REACT-1</a></li>
+</ul>
+</section>
+<section id="evaluation-8" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-8">Evaluation</h4>
+<ul>
+<li>All Inquiry documents <a href="https://www.inquestsandinquiries.com/projects/covid-19">collated here</a></li>
+<li><a href="https://covid19.public-inquiry.uk/documents/">Full Inquiry</a>
+<ul>
+<li><a href="https://covid19.public-inquiry.uk/inquiry-recommendations/">Specific recommendations</a></li>
+</ul></li>
+<li>Government response dashboard:
+<ul>
+<li>https://covidinquiry.dac.grid.civilservice.gov.uk/</li>
+</ul></li>
+</ul>
+</section>
+<section id="links-8" class="level4">
+<h4 class="anchored" data-anchor-id="links-8">Links</h4>
+<ul>
+<li><a href="https://github.com/kathsherratt/spi-m-o/issues/1">Consensus statements</a>, <a href="https://github.com/kathsherratt/spi-m-o/issues/18">calibration</a>, <a href="../../notebook/pages/explore-r-gr.html">explore-r-gr</a></li>
+<li><a href="https://github.com/kathsherratt/spi-m-o/issues/24">Inquiry witness statements</a>, <a href="https://github.com/kathsherratt/spi-m-o/issues/22">what the Inquiry says</a>, <a href="../../notebook/pages/inquiry-evaluation.html">inquiry evaluation</a></li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="mpox-2022" class="level3">
+<h3 class="anchored" data-anchor-id="mpox-2022">mpox, 2022</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="advisory-structure-9" class="level4">
+<h4 class="anchored" data-anchor-id="advisory-structure-9">Advisory structure</h4>
+</section>
+<section id="people-and-groups-9" class="level4">
+<h4 class="anchored" data-anchor-id="people-and-groups-9">People and groups</h4>
+</section>
+<section id="outputs-9" class="level4">
+<h4 class="anchored" data-anchor-id="outputs-9">Outputs</h4>
+</section>
+<section id="data-9" class="level4">
+<h4 class="anchored" data-anchor-id="data-9">Data</h4>
+</section>
+<section id="evaluation-9" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-9">Evaluation</h4>
+</section>
+<section id="links-9" class="level4">
+<h4 class="anchored" data-anchor-id="links-9">Links</h4>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-pegasus-2025-exercise" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-pegasus-2025-exercise">Exercise Pegasus, 2025 (exercise)</h3>
+<p>UNEDITED. <a href="https://www.england.nhs.uk/long-read/pandemic-preparedness-exercise-pegasus/">Exercise Pegasus</a> was a Tier 1 pandemic preparedness exercise led by DHSC with UKHSA, running September-November 2025. Pegasus shifted back toward a “champion/challenge” model where UKHSA produces primary estimates and the consensus process acts implicitly as peer review. This created confusion about SPI-M’s function: producer of analysis, describer of planned analysis, or peer reviewer of UKHSA analysis. The updated <a href="https://assets.publishing.service.gov.uk/media/677feb016f01ae28ab5c0589/spi-m-terms-of-reference-january-2025.pdf">SPI-M terms of reference (January 2025)</a> designate an executive chair from DHSC and a separate academic chair, formalising the dual accountability structure.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="advisory-structure-10" class="level4">
+<h4 class="anchored" data-anchor-id="advisory-structure-10">Advisory structure</h4>
+</section>
+<section id="people-and-groups-10" class="level4">
+<h4 class="anchored" data-anchor-id="people-and-groups-10">People and groups</h4>
+</section>
+<section id="outputs-10" class="level4">
+<h4 class="anchored" data-anchor-id="outputs-10">Outputs</h4>
+</section>
+<section id="data-10" class="level4">
+<h4 class="anchored" data-anchor-id="data-10">Data</h4>
+</section>
+<section id="evaluation-10" class="level4">
+<h4 class="anchored" data-anchor-id="evaluation-10">Evaluation</h4>
+</section>
+<section id="links-10" class="level4">
+<h4 class="anchored" data-anchor-id="links-10">Links</h4>
+<ul>
+<li><a href="https://github.com/kathsherratt/spi-m-o/issues/19">Apply SPI-M-O COVID methods to Exercise Pegasus</a></li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="threads-across-outbreaks" class="level2">
+<h2 class="anchored" data-anchor-id="threads-across-outbreaks">Threads across outbreaks</h2>
+<p>Headings and links only.</p>
+<section id="evaluation-quality-criteria-and-lessons-learned" class="level3">
+<h3 class="anchored" data-anchor-id="evaluation-quality-criteria-and-lessons-learned">Evaluation: quality criteria and lessons learned</h3>
+<ul>
+<li>Criteria: credibility/scientific validity, relevance/policy interaction, legitimacy/public accountability (<a href="../drafts/natural-history.qmd">natural history</a>)</li>
+<li><a href="../drafts/lessons-learned.qmd">Lessons learned</a>, <a href="../../notebook/pages/evaluation.html">evaluating SPI-M-O</a></li>
+</ul>
+</section>
+<section id="crisis-shapes-the-modeller" class="level3">
+<h3 class="anchored" data-anchor-id="crisis-shapes-the-modeller">Crisis shapes the modeller</h3>
+<ul>
+<li><a href="../drafts/uk-modelling-expertise.qmd">UK modelling expertise</a>, “Crisis shapes the modeller”</li>
+</ul>
+</section>
+<section id="choice-of-control-target" class="level3">
+<h3 class="anchored" data-anchor-id="choice-of-control-target">Choice of control target</h3>
+<ul>
+<li>Which epidemiological metric becomes the control target, how it changes across outbreaks, and its dependence on available methods, data and people</li>
+</ul>
+</section>
+<section id="matthew-effect" class="level3">
+<h3 class="anchored" data-anchor-id="matthew-effect">Matthew effect</h3>
+<ul>
+<li><a href="../drafts/uk-modelling-expertise.qmd">UK modelling expertise</a> RQ3; <a href="https://github.com/kathsherratt/spi-m-o/issues/12">career trajectories</a></li>
+</ul>
+</section>
+<section id="methods-travel-with-people" class="level3">
+<h3 class="anchored" data-anchor-id="methods-travel-with-people">Methods travel with people</h3>
+<ul>
+<li><a href="../drafts/uk-modelling-expertise.qmd">UK modelling expertise</a>; <a href="https://github.com/kathsherratt/spi-m-o/issues/16">model genealogy</a></li>
+</ul>
+</section>
+<section id="evidence-versus-advice-and-risk-framing" class="level3">
+<h3 class="anchored" data-anchor-id="evidence-versus-advice-and-risk-framing">Evidence versus advice, and risk framing</h3>
+<ul>
+<li>Hine Review recommendation (H1N1 above); <a href="https://github.com/kathsherratt/spi-m-o/issues/20">accountability for advisory numbers</a></li>
+</ul>
+</section>
+<section id="consensus-versus-championchallenger" class="level3">
+<h3 class="anchored" data-anchor-id="consensus-versus-championchallenger">Consensus versus champion/challenger</h3>
+<ul>
+<li>Exercise Pegasus above; <a href="https://github.com/kathsherratt/spi-m-o/issues/15">how consensus is made</a>; <a href="https://github.com/kathsherratt/spi-m-o/issues/17">comparative institutional design</a></li>
+</ul>
+</section>
+</section>
+<section id="other-sources" class="level2">
+<h2 class="anchored" data-anchor-id="other-sources">Other sources</h2>
+<ul>
+<li>for academics
+<ul>
+<li>Published work via orcID/name search in pub databases</li>
+<li>Overton - traces where academics have been cited in policy/grey literature</li>
+</ul></li>
+<li>for policy
+<ul>
+<li>Inquiry evidence submissions</li>
+<li>Hansard: parliamentary debate</li>
+<li>Freedom of Information requests</li>
+</ul></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kathsherratt\.github\.io\/spi-m-o\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
