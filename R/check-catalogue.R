@@ -68,8 +68,11 @@ bad_dates <- bind_rows(sources, baselines) |>
 if (nrow(bad_dates) > 0) print(bad_dates)
 
 # Summarise coverage --------------------------------------------------------
+# Priority: 1 England and UK-wide, 2 Wales, 3 Scotland and Northern Ireland
+sources |> count(priority, access)
 sources |> count(access, status)
 indicators |> count(verified)
+baselines |> count(priority, baseline_type)
 
 # Indicators without any baseline yet
 indicators |>

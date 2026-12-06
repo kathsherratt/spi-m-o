@@ -1,7 +1,15 @@
 # COVID-19 data catalogue (England and UK)
 
-Status: pilot for hospital and critical care data, drafted 6 December 2026.
+Status: pilot for hospital, critical care and emergency department data, drafted 6 December 2026.
 Not yet checked by a second person.
+
+## Scope decisions
+
+- Nations: England first (priority 1), then Wales (priority 2), then Scotland and Northern Ireland (priority 3). UK-wide sources are priority 1.
+- Restricted data are included, with the access route; where no public release exists, `access` is `foi`.
+- Modelled estimates (projections, forecasts, scenarios) are included where they exist, as `source_type = modelled`.
+- Emergency department data are included.
+- Baselines cover both denominators (capacity, population, all-cause activity) and expected levels (pre-pandemic activity, surveillance thresholds).
 
 ## Files
 
@@ -21,7 +29,8 @@ Check the tables with `R/check-catalogue.R` (ids, links, vocabularies, dates, co
 - `status`: `live`, `stopped`, `changed`, `paused`, `unknown`.
 - `verified`: `yes` (checked against the source page this session), `partial` (some fields from the source, others from prior knowledge or inferred), `no` (from prior knowledge only).
 - `discovery_routes`: which search routes found the source (`official`, `inquiry`, `literature`, `collator`, `people`, `none` for added from prior knowledge).
-- `baseline_type`: `capacity` (beds), `population`, `activity` (pre-pandemic expected activity), `expected_level` (epidemiological thresholds), `lookup` (geography crosswalks).
+- `baseline_type`: `capacity` (beds), `population`, `activity` (all-cause or pre-pandemic activity), `expected_level` (epidemiological thresholds), `lookup` (geography crosswalks).
+- `priority`: 1 England and UK-wide, 2 Wales, 3 Scotland and Northern Ireland.
 
 ## How sources were found (pilot)
 
@@ -41,9 +50,10 @@ That breaks the equal-catchability assumption, so read the estimate (about 28) o
 - Monthly critical care capacity statistics were paused from early 2020, so the only pandemic-period critical care denominator is in the COVID-19 sitrep (removed 1 June 2023).
 - UKHSA dashboard documentation for `COVID-19_healthcare_admissionByDay` describes admissions in its definition but beds occupied at 08:00 in its methodology.
 - Geographies: NHS England uses 7 NHS regions; ONS uses 9 regions; UKHSA surveillance reports may use UKHSA regions. Trusts also merged during the period. A dated lookup is needed.
+- Wales: three hospital series disagree by design. The Welsh Government series counts suspected and confirmed patients from health board management information; the PHW dashboard uses a narrower ICNET definition; the UK dashboard used acute hospitals only.
+- Modelled outputs (SPI-M-O, Welsh TAC) are mostly published as charts, so values need digitising or an FOI for the underlying tables.
+- The ED syndromic COVID-19-like indicator has no historical expected level ("no baseline" in the bulletins).
 
-## Not yet in scope (decide)
+## Still to decide
 
-- Devolved nations' hospital data (needed for UK totals beyond the legacy archive).
-- Modelled outputs (SPI-M-O medium-term projections) alongside observed data.
-- Emergency department data (ECDS) and NHS 111 or ambulance data.
+- NHS 111 and ambulance data (Wales publishes both alongside its COVID-19 hospital tables).
